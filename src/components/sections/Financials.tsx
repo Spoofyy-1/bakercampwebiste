@@ -10,6 +10,7 @@ import {
   DEAL,
   ACQUISITION,
   INCOME,
+  OPEX,
   PROFORMA,
   fmtUSD,
   fmtPct,
@@ -49,15 +50,17 @@ function CountUp({
 }
 
 const HEADLINE = [
-  { label: "Gross income / yr", value: PROFORMA.grossRevenue, fmt: fmtUSD },
-  { label: "Cash invested", value: PROFORMA.cashInvested, fmt: fmtUSD },
+  { label: "Net operating income", value: PROFORMA.noi, fmt: fmtUSD },
+  { label: "Cap rate", value: PROFORMA.capRate, fmt: fmtPct },
   { label: "Annual cash flow", value: PROFORMA.cashFlow, fmt: fmtUSD },
   { label: "Cash-on-cash", value: PROFORMA.cashOnCash, fmt: fmtPct },
 ];
 
 const WATERFALL = [
-  { label: "Gross revenue · 3 streams", value: PROFORMA.grossRevenue, sign: "" },
-  { label: "Operating expenses (~35%)", value: PROFORMA.opex, sign: "−" },
+  { label: "Gross potential income", value: PROFORMA.grossPotential, sign: "" },
+  { label: "Vacancy & credit loss", value: PROFORMA.vacancy, sign: "−" },
+  { label: "Effective revenue", value: PROFORMA.grossRevenue, sign: "=", strong: true },
+  { label: "Operating expenses", value: PROFORMA.opex, sign: "−" },
   { label: "Net operating income", value: PROFORMA.noi, sign: "=", strong: true },
   { label: "Mortgage — principal & interest", value: PROFORMA.debtService, sign: "−" },
   { label: "Pre-tax annual cash flow", value: PROFORMA.cashFlow, sign: "=", strong: true },
@@ -75,13 +78,12 @@ export function Financials() {
             <Label tone="parchment">Illustrative</Label>
           </div>
           <h2 className="mt-6 max-w-[24ch] text-heading text-warm-parchment md:text-display">
-            Three income streams, one mortgage.
+            {fmtUSD(PROFORMA.noi)} of NOI on a {fmtPct(PROFORMA.capRate)} cap.
           </h2>
           <p className="mt-6 max-w-[58ch] text-body text-warm-parchment/70">
-            Two short-term rentals and a roadside gift shop carry{" "}
-            {fmtUSD(PROFORMA.grossMonthly)} a month between them. Against a single
-            mortgage and a light {fmtUSD(DEAL.renovation)} rehab, here is how the
-            deal pencils.
+            Two short-term rentals and a roadside gift shop gross{" "}
+            {fmtUSD(PROFORMA.grossMonthly)} a month. Against a single mortgage and
+            a light {fmtUSD(DEAL.renovation)} rehab, here is how the deal pencils.
           </p>
         </Reveal>
 
@@ -136,11 +138,6 @@ export function Financials() {
                 </dd>
               </div>
             </dl>
-            <p className="mt-5 text-caption leading-[1.55] text-warm-parchment/55">
-              Down payment plus the rehab — the only cash in the deal. Once the
-              three streams are seasoned, a refinance can pull much of it back
-              out (the second R&nbsp;at&nbsp;work).
-            </p>
           </Reveal>
 
           <Reveal delay={0.08}>
@@ -173,12 +170,14 @@ export function Financials() {
                   </tr>
                 ))}
                 <tr>
-                  <td className="py-4 text-subheading text-warm-parchment">Total</td>
+                  <td className="py-4 text-subheading text-warm-parchment">
+                    Gross potential
+                  </td>
                   <td className="py-4 text-right text-subheading text-amber-glow">
                     {fmtUSD(PROFORMA.grossMonthly)}
                   </td>
                   <td className="py-4 text-right text-subheading text-amber-glow">
-                    {fmtUSD(PROFORMA.grossRevenue)}
+                    {fmtUSD(PROFORMA.grossPotential)}
                   </td>
                 </tr>
               </tbody>
@@ -186,17 +185,17 @@ export function Financials() {
           </Reveal>
         </div>
 
-        {/* Waterfall */}
-        <Reveal delay={0.05}>
-          <div className="mt-[64px] border-t border-aged-bronze pt-12">
+        {/* Waterfall + operating expenses */}
+        <div className="mt-[64px] grid grid-cols-1 gap-10 border-t border-aged-bronze pt-12 md:grid-cols-2 md:gap-12">
+          <Reveal>
             <h3 className="text-subheading text-warm-parchment">
               From revenue to cash flow
             </h3>
-            <dl className="mt-6 grid grid-cols-1 gap-x-12 md:grid-cols-2">
+            <dl className="mt-6 divide-y divide-aged-bronze border-y border-aged-bronze">
               {WATERFALL.map((w) => (
                 <div
                   key={w.label}
-                  className="flex items-baseline justify-between border-b border-aged-bronze/60 py-4"
+                  className="flex items-baseline justify-between py-4"
                 >
                   <dt
                     className={
@@ -222,12 +221,39 @@ export function Financials() {
                 </div>
               ))}
             </dl>
-          </div>
-        </Reveal>
+          </Reveal>
+
+          <Reveal delay={0.08}>
+            <h3 className="text-subheading text-warm-parchment">
+              Operating expenses
+            </h3>
+            <dl className="mt-6 divide-y divide-aged-bronze border-y border-aged-bronze">
+              {OPEX.map((row) => (
+                <div key={row.label} className="flex items-baseline justify-between py-4">
+                  <dt className="text-caption text-warm-parchment/75">{row.label}</dt>
+                  <dd className="text-caption text-warm-parchment">
+                    {fmtUSD(row.value)}
+                  </dd>
+                </div>
+              ))}
+              <div className="flex items-baseline justify-between py-4">
+                <dt className="text-subheading text-warm-parchment">Total opex</dt>
+                <dd className="text-subheading text-amber-glow">
+                  {fmtUSD(PROFORMA.opex)}
+                </dd>
+              </div>
+            </dl>
+            <p className="mt-5 text-caption leading-[1.55] text-warm-parchment/55">
+              ~{fmtPct(PROFORMA.opex / PROFORMA.grossRevenue)} of effective
+              revenue — lean, because the owner self-manages the booking calendar
+              and the gift shop shares utilities with the main Cape.
+            </p>
+          </Reveal>
+        </div>
 
         <p className="mt-[60px] max-w-[70ch] text-[13px] leading-[1.6] text-warm-parchment/45">
           Illustrative pro-forma for demonstration only. Purchase price, rents,
-          the gift-shop income, operating expenses, and financing are
+          the gift-shop income, operating expenses, cap rate, and financing are
           buyer-supplied assumptions — not an appraisal, offer, or financial
           advice. Actual results depend on acquisition terms, occupancy, and
           local short-term-rental regulation in the Town of Newbury, NH.

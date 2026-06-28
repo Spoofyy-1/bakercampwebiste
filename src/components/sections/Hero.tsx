@@ -44,9 +44,9 @@ export function Hero() {
               The BRRRR Method · A Mt Sunapee Case Study
             </Label>
             <h1 className="mt-5 max-w-[16ch] text-[34px] leading-[1.1] text-warm-parchment md:text-display">
-              Buy it tired.
+              Buy it dated.
               <br />
-              Refinance it brilliant.
+              Bank the upside.
             </h1>
             <p className="mt-5 max-w-[54ch] text-body text-warm-parchment/85">
               {PROPERTY.blurb} One distressed parcel — bought, rehabbed, and

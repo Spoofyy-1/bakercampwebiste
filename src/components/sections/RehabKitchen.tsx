@@ -16,11 +16,13 @@ function BeforeAfter({
   firstImage,
   secondImage,
   caption,
+  compareClass = "h-[300px] w-full md:h-[380px]",
 }: {
   title: string;
   firstImage: string;
   secondImage: string;
   caption: string;
+  compareClass?: string;
 }) {
   return (
     <div>
@@ -32,7 +34,7 @@ function BeforeAfter({
             secondImage={secondImage}
             firstImageClassName="object-cover object-center !rounded-none"
             secondImageClassname="object-cover object-center !rounded-none"
-            className="h-[300px] w-full md:h-[380px]"
+            className={compareClass}
             slideMode="hover"
             autoplay
             autoplayDuration={4200}
@@ -91,7 +93,8 @@ export function RehabKitchen() {
             title="The backyard"
             firstImage={IMAGES.backyardBefore}
             secondImage={IMAGES.backyardAfter}
-            caption="A bare dirt yard → a lantern-lit patio with hot tub, fire feature, and outdoor shower. This is the amenity that earns five-star reviews and a premium nightly rate."
+            compareClass="h-[360px] w-full md:h-[520px]"
+            caption="The back of the Cape today → a lantern-lit patio with hot tub, fire feature, and outdoor shower. This is the amenity that earns five-star reviews and a premium nightly rate."
           />
         </Reveal>
 

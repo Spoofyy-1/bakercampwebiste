@@ -56,7 +56,7 @@ export const PROPERTY = {
   sqft: 1528,
   type: "Cape + two outbuildings",
   blurb:
-    "A recently renovated 4-bedroom Cape with two additional buildings on the lot — minutes from the lifts at Mount Sunapee and the State Beach and boat launch on Lake Sunapee.",
+    "A dated 4-bedroom Cape with two additional buildings on the lot — minutes from the lifts at Mount Sunapee and the State Beach and boat launch on Lake Sunapee.",
 };
 
 /* ----------------------------- BRRRR ----------------------------- */
@@ -125,15 +125,24 @@ export const INCOME = [
 
 export const PROFORMA = {
   grossMonthly: 13400,
-  grossRevenue: 160800,
-  opexPct: 0.35,
-  opex: 56300,
-  noi: 104500,
+  grossPotential: 160800,
+  vacancy: 4800,
+  grossRevenue: 156000, // effective, net of vacancy
+  opex: 36000,
+  noi: 120000,
+  capRate: 0.08,
   debtService: 33600,
-  cashFlow: 70900,
+  cashFlow: 86400,
   cashInvested: 168000,
-  cashOnCash: 0.42,
+  cashOnCash: 0.51,
 };
+
+export const OPEX = [
+  { label: "Property taxes", value: 5000 },
+  { label: "Insurance", value: 6000 },
+  { label: "Management & utilities", value: 24000 },
+  { label: "Supplies & maintenance", value: 1000 },
+];
 
 /* ---------------------- Method comparison ----------------------- */
 export const METHODS = [
@@ -146,7 +155,7 @@ export const METHODS = [
       "Buy under market, force value through reno + STR conversion, refinance the capital back out, keep the cash-flowing asset, repeat.",
     keepsAsset: "Yes",
     recyclesCapital: "≈ 95%",
-    income: "$161k / yr",
+    income: "$156k / yr",
     forcedAppreciation: "Yes — reno + 3 streams",
     why: "The lot's three buildings and the ski-plus-lake demand are tailor-made for forced appreciation and recurring income. BRRRR captures both and frees the capital to do it again.",
   },
