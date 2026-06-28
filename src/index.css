@@ -1,0 +1,201 @@
+@import "tailwindcss";
+
+/* ============================================================
+   Aspelin Reitan — candlelit architectural archive
+   Design tokens mapped into Tailwind v4 @theme so they are
+   available as utilities (bg-warm-parchment, text-display, …)
+   ============================================================ */
+@theme {
+  /* Colors */
+  --color-warm-parchment: #ffebd0;
+  --color-candlelight: #fff8e9;
+  --color-obsidian: #000000;
+  --color-walnut-shell: #2f2116;
+  --color-aged-bronze: #4f3622;
+  --color-amber-glow: #fee197;
+  --color-muted-gold: #987f61;
+
+  /* Typography — ModernEra substitute: Inter (humanist sans, similar x-height) */
+  --font-modernera: "Inter", ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Type scale — tops out at 40px by design. No display sizes above 40px. */
+  --text-caption: 16px;
+  --text-caption--line-height: 1.4;
+  --text-body: 18px;
+  --text-body--line-height: 1.25;
+  --text-subheading: 20px;
+  --text-subheading--line-height: 1.22;
+  --text-heading-sm: 24px;
+  --text-heading-sm--line-height: 1.2;
+  --text-heading: 28px;
+  --text-heading--line-height: 1.17;
+  --text-display: 40px;
+  --text-display--line-height: 1.17;
+}
+
+/* Easing tokens (from the animate skill) */
+:root {
+  --ease-out-quint: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out-cubic: cubic-bezier(0.645, 0.045, 0.355, 1);
+  --ease-out-cubic: cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-warm-parchment);
+    color: var(--color-obsidian);
+    font-family: var(--font-modernera);
+    font-size: var(--text-body);
+    line-height: 1.25;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--color-amber-glow);
+    color: var(--color-obsidian);
+  }
+
+  /* Letterspaced wordmark helper */
+  .wordmark {
+    letter-spacing: 0.18em;
+  }
+
+  .tracking-label {
+    letter-spacing: 0.16em;
+  }
+}
+
+/* ============================================================
+   Leaflet — brand styling (warm-filtered tiles, amber pins,
+   walnut popups) so the real OSM map sits inside the dark
+   "archive" section without breaking the palette.
+   ============================================================ */
+.leaflet-container {
+  background: var(--color-walnut-shell);
+  font-family: var(--font-modernera);
+}
+.leaflet-tile {
+  filter: sepia(0.42) saturate(0.78) brightness(0.9) contrast(1.04)
+    hue-rotate(-8deg);
+}
+.brrrr-pin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.brrrr-pin span {
+  width: 13px;
+  height: 13px;
+  border-radius: 9999px;
+  background: var(--color-candlelight);
+  border: 3px solid var(--color-walnut-shell);
+  box-shadow: 0 0 0 2px var(--color-candlelight);
+}
+.brrrr-pin.is-primary span {
+  background: var(--color-amber-glow);
+  border-color: var(--color-walnut-shell);
+  box-shadow: 0 0 0 2px var(--color-amber-glow);
+  animation: brrrr-pulse 2.6s ease-out infinite;
+}
+@keyframes brrrr-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(254, 225, 151, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 16px rgba(254, 225, 151, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(254, 225, 151, 0);
+  }
+}
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: var(--color-walnut-shell);
+  color: var(--color-warm-parchment);
+  border-radius: 0;
+  border: 1px solid var(--color-aged-bronze);
+  box-shadow: none;
+}
+.leaflet-popup-content {
+  margin: 14px 16px;
+}
+.leaflet-popup-close-button {
+  color: var(--color-warm-parchment) !important;
+}
+.brrrr-pop strong {
+  display: block;
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--color-warm-parchment);
+}
+.brrrr-pop em {
+  display: block;
+  font-style: normal;
+  font-size: 13px;
+  color: var(--color-amber-glow);
+  margin-top: 3px;
+}
+.brrrr-pop p {
+  font-size: 13px;
+  line-height: 1.45;
+  color: rgba(255, 235, 208, 0.7);
+  margin-top: 7px;
+  max-width: 220px;
+}
+.leaflet-control-zoom a {
+  background: var(--color-walnut-shell) !important;
+  color: var(--color-warm-parchment) !important;
+  border-color: var(--color-aged-bronze) !important;
+}
+.leaflet-bar {
+  border: none;
+}
+.leaflet-control-attribution {
+  background: rgba(47, 33, 22, 0.72) !important;
+  color: rgba(255, 235, 208, 0.55) !important;
+}
+.leaflet-control-attribution a {
+  color: var(--color-muted-gold) !important;
+}
+
+/* Permanent on-map landmark labels (Leaflet tooltips) */
+.brrrr-maplabel {
+  background: var(--color-walnut-shell);
+  color: var(--color-warm-parchment);
+  border: 1px solid var(--color-aged-bronze);
+  border-radius: 0;
+  padding: 3px 8px;
+  font: 500 12px/1.1 Inter, sans-serif;
+  box-shadow: none;
+  white-space: nowrap;
+}
+.brrrr-maplabel.leaflet-tooltip:before,
+.brrrr-maplabel:before {
+  display: none !important;
+  border: none !important;
+}
+.brrrr-maplabel.is-primary {
+  color: var(--color-walnut-shell);
+  background: var(--color-amber-glow);
+  border-color: var(--color-amber-glow);
+  font-weight: 600;
+}
+
+/* Respect reduced-motion globally — kill the long looping marquees/particles motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
